@@ -1,0 +1,23 @@
+{
+  "round": "R1",
+  "run_name": "R1_lr_1e-3",
+  "position_encoding": "sinusoidal",
+  "learning_rate": "0.001",
+  "context_length": "50",
+  "d_model": "128",
+  "n_heads": "4",
+  "n_layers": "2",
+  "epochs": "14",
+  "steps_per_epoch": "52",
+  "best_val_loss": "2.814627687136332",
+  "best_val_ppl": "16.68696185308713",
+  "best_epoch": "14",
+  "runtime_seconds": "122.72316598892212",
+  "parameter_count": "478080",
+  "val_loss_stdev_last_epochs": "0.025198124309000806",
+  "peak_cuda_bytes": "",
+  "current_mps_bytes": "3855360",
+  "ru_maxrss": "1218936832",
+  "metrics_json": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_1e-3/metrics.json",
+  "notes": ""
+}

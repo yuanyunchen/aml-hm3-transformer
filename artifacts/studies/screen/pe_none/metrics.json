@@ -1,0 +1,61 @@
+{
+  "student_name": "Yunchen Yuan",
+  "uni": "yy3610",
+  "device": "mps",
+  "dataset_url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+  "dataset_file": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/data/tiny_shakespeare.txt",
+  "token_count": 743756,
+  "train_token_count": 595004,
+  "val_token_count": 148752,
+  "learned_vocab_size": 320,
+  "parameter_count": 478080,
+  "runtime_seconds": 60.76729106903076,
+  "memory_footprint": {
+    "current_mps_bytes": 3829760,
+    "ru_maxrss": 1065431040,
+    "ru_maxrss_note": "darwin: bytes; linux: kilobytes (see getrusage(2))",
+    "platform": "darwin"
+  },
+  "config": {
+    "seed": 42,
+    "vocab_size": 320,
+    "context_length": 50,
+    "batch_size": 64,
+    "epochs": 8,
+    "steps_per_epoch": 40,
+    "eval_batches": 12,
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "ff_multiplier": 4,
+    "dropout": 0.1,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "min_pair_count": 2,
+    "max_attention_tokens": 24,
+    "generation_tokens": 200,
+    "position_encoding": "none",
+    "rope_theta": 10000.0
+  },
+  "metrics": {
+    "best_validation_epoch": 8,
+    "best_val_loss": 3.303311069806417,
+    "best_epoch_train_loss": 3.2308529019355774,
+    "best_validation_perplexity": 27.202559545341703,
+    "last_epoch_train_loss": 3.2308529019355774,
+    "last_epoch_val_loss": 3.303311069806417,
+    "metric_definition": "best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.",
+    "attention_snapshot_epochs": []
+  },
+  "artifacts": {
+    "loss_curves": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/loss_curves.png",
+    "attention_heatmap": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/attention_heatmap.png",
+    "attention_tokens": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/attention_tokens.txt",
+    "history_csv": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/training_history.csv",
+    "sample_generation": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/sample_generation.txt",
+    "model_checkpoint": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/best_model.pt",
+    "tokenizer": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/tokenizer.json",
+    "metrics_file": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/metrics.json",
+    "summary_file": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/screen/pe_none/experiment_summary.txt"
+  }
+}

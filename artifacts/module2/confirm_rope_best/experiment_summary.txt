@@ -1,0 +1,61 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 3
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 24
+- steps_per_epoch: 80
+- batch_size: 64
+- eval_batches: 20
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: rope
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 22
+- best_validation_loss: 2.6282
+- best_validation_perplexity: 13.8483
+- best_epoch_training_loss: 2.3409
+- last_epoch_training_loss: 2.3085
+- last_epoch_validation_loss: 2.6355
+- parameter_count: 676096
+- runtime_seconds: 140.69
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/confirm_rope_best/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+How know in my theirs on this made is sbears of,
+Let him, rest.
+
+MENENIUS:
+Cate a of York'st as as earth extred,
+And for thy Too dell wely deek'd thing?
+
+GAUTET:
+To they gonue.
+
+ROMEO:
+A well in neepherd thou, tannot the cattem:
+In at lews of prison, they tagural;
+Whom hodd's now the charging and me orburn,

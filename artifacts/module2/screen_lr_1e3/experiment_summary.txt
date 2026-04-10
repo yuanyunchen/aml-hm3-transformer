@@ -1,0 +1,62 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 10
+- steps_per_epoch: 50
+- batch_size: 64
+- eval_batches: 20
+- learning_rate: 0.001
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 10
+- best_validation_loss: 2.9203
+- best_validation_perplexity: 18.5469
+- best_epoch_training_loss: 2.7363
+- last_epoch_training_loss: 2.7363
+- last_epoch_validation_loss: 2.9203
+- parameter_count: 478080
+- runtime_seconds: 18.42
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_lr_1e3/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+How ton to king fill thee, Is so held,
+Tno bas encay!
+
+LOFNTE:
+Nood, ERY BY:
+Jult, sue blaut in of that truke offrunit
+Dow, and fatuloode the sorther'd man ourat!
+As ight, to itill pret:
+The wouth hat lay, het with all not Come neeever.
+
+First Mod:
+Come, was swith stir hoo allever's.
+
+BRUCHARCK:
+So ado

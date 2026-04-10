@@ -1,0 +1,61 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 18
+- steps_per_epoch: 58
+- batch_size: 64
+- eval_batches: 14
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: rope
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 17
+- best_validation_loss: 2.8235
+- best_validation_perplexity: 16.8359
+- best_epoch_training_loss: 2.6193
+- last_epoch_training_loss: 2.5938
+- last_epoch_validation_loss: 2.8354
+- parameter_count: 478080
+- runtime_seconds: 49.35
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Hen know not he fath jest. ligh, that?
+
+GO�t
+And Mark their have obsenturemost thou shall sy not thou will noble quiche.
+
+HENDHEHNT{RTIO:
+Groon to do your glach the not to manraand inffen:
+By trielver grace, pereter LONNT:
+For I clow evill!
+
+KING EDO:
+Whos, so kilder have to on his now Yay so.
+
+CO

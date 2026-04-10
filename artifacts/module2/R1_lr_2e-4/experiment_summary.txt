@@ -1,0 +1,55 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 14
+- steps_per_epoch: 52
+- batch_size: 64
+- eval_batches: 12
+- learning_rate: 0.0002
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 14
+- best_validation_loss: 3.1846
+- best_validation_perplexity: 24.1581
+- best_epoch_training_loss: 3.1108
+- last_epoch_training_loss: 3.1108
+- last_epoch_validation_loss: 3.1846
+- parameter_count: 478080
+- runtime_seconds: 53.78
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R1_lr_2e-4/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Her not prosas to strow, and do ho --me, uli:
+Dier wfus daver to faor sad, air wit hat wainflikut whim uch wordn.
+
+INGLAG LAN:
+O, m, r herit blangrid bess f beicone'faled w: and My shers
+Reeve, Ieghet. How'd, shathat frad? sor my likveing, rourn,
+Th�y naup hrungu,
+Whiet not f the's hak

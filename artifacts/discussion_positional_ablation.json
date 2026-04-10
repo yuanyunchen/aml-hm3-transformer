@@ -1,0 +1,26 @@
+{
+  "experiment": "positional_encoding_ablation",
+  "baseline_metrics_path": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/metrics.json",
+  "ablation_metrics_path": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/metrics.json",
+  "matched_training_schedule": true,
+  "baseline": {
+    "position_encoding": "sinusoidal",
+    "best_validation_epoch": 23,
+    "best_val_loss": 2.8305856823921203,
+    "best_validation_perplexity": 16.955388389488526,
+    "runtime_seconds": 148.01588201522827
+  },
+  "ablation": {
+    "position_encoding": "none",
+    "best_validation_epoch": 23,
+    "best_val_loss": 3.096023404598236,
+    "best_validation_perplexity": 22.109854289585698,
+    "runtime_seconds": 139.423269033432
+  },
+  "delta": {
+    "best_val_loss": 0.2654377222061157,
+    "best_validation_perplexity": 5.154465900097172,
+    "best_validation_perplexity_pct": 30.400164134799045
+  },
+  "takeaway": "Removing positional encodings hurt validation perplexity by 5.15 (30.4%), showing that explicit token-order information matters for this next-token prediction setup."
+}

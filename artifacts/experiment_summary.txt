@@ -1,0 +1,48 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- epochs: 24
+- batch_size: 64
+- position_encoding: sinusoidal
+
+Results
+- best_validation_epoch: 23
+- best_validation_loss: 2.8306
+- best_validation_perplexity: 16.9554
+- best_epoch_training_loss: 2.6270
+- last_epoch_training_loss: 2.5838
+- last_epoch_validation_loss: 2.8325
+- parameter_count: 478080
+- runtime_seconds: 148.02
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/attention_heatmap.png
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/sample_generation.txt
+- summary: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/experiment_summary.txt
+
+Sample generation
+se.
+
+ISABELLA:
+He my know them, and his nroven.
+
+AUTUS:
+Frize be davents ay cho-idlock, where in hherer sere sloods;
+Sir adie of but blo seaset ill right to ungood and metorn one.
+
+LONTES:
+Of theee to whild as I their,
+Which lenge of stcheless; my I tor cayou,
+Than fall to she offrile hath that th tle?
+
+CROMIOLANU

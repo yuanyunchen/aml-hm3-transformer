@@ -1,0 +1,50 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- epochs: 24
+- batch_size: 64
+- position_encoding: none
+
+Results
+- best_validation_epoch: 23
+- best_validation_loss: 3.0960
+- best_validation_perplexity: 22.1099
+- best_epoch_training_loss: 2.9262
+- last_epoch_training_loss: 2.8927
+- last_epoch_validation_loss: 3.1042
+- parameter_count: 478080
+- runtime_seconds: 139.42
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/attention_heatmap.png
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/sample_generation.txt
+
+Sample generation
+se.
+
+ISABELLA:
+He my know themout his ndiven.
+
+ANGLA:
+FRDOUCE:
+FONGAs RE:
+Gid, incce, where ind hery and thouslooded leir grak,
+I, blorsunset ill rive the hight hich betornd.
+
+Y:
+Lught that and eds alds whe efor sue to the o,
+Whoster hen.
+
+Girce cheld MEO:
+I lisheart, be hle st
+UCome offich be hall n to soly Prurno red cude

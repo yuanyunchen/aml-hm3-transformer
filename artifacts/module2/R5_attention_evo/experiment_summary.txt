@@ -1,0 +1,58 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 18
+- steps_per_epoch: 58
+- batch_size: 64
+- eval_batches: 14
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 17
+- best_validation_loss: 3.0118
+- best_validation_perplexity: 20.3237
+- best_epoch_training_loss: 2.8645
+- last_epoch_training_loss: 2.8429
+- last_epoch_validation_loss: 3.0239
+- parameter_count: 478080
+- runtime_seconds: 52.40
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R5_attention_evo/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Hen kno with heater burys at sseligh, that?
+
+GOMt:
+Ny, dit hime have o,
+Whoce mold a she to y not thou wiuld you qup e.
+
+HENDHARDve {CENE:
+Froon to do yourich bach the not to and fraand inck to s,
+As of hrother that Comppereter LOond,
+To olt there thevid! now: I dit you, that sad inke with lover
+Fornow You, sost ld

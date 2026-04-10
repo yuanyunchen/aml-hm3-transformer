@@ -1,0 +1,61 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 12
+- steps_per_epoch: 50
+- batch_size: 64
+- eval_batches: 16
+- learning_rate: 0.001
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: none
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 12
+- best_validation_loss: 3.1126
+- best_validation_perplexity: 22.4785
+- best_epoch_training_loss: 2.9365
+- last_epoch_training_loss: 2.9365
+- last_epoch_validation_loss: 3.1126
+- parameter_count: 478080
+- runtime_seconds: 34.33
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Has, he rove dy, ho de me.
+Then iegend, ther indow ione you DYou spe a I woring tr inst Stoo my sprumands.
+
+PALETES:
+O ourur man!
+
+RDULETEOMEO:
+Henourit gent ply ncite d, s, IO:
+ULI aboe, to may: ther winase ser ant, be and 's huspome,
+E is prno some a coureales?
+
+COY:
+Iseld you;
+And coman

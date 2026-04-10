@@ -1,0 +1,59 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 12
+- steps_per_epoch: 50
+- batch_size: 64
+- eval_batches: 16
+- learning_rate: 0.001
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: rope
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 12
+- best_validation_loss: 2.7031
+- best_validation_perplexity: 14.9267
+- best_epoch_training_loss: 2.4545
+- last_epoch_training_loss: 2.4545
+- last_epoch_validation_loss: 2.7031
+- parameter_count: 478080
+- runtime_seconds: 40.80
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Has, he rove like him, and meer! But egenter frair,
+Tion your seet praying upon. Fropbode.
+
+KING EDWARD IV:
+I praintur man!
+
+ROMEO:
+A by sargot our firtange are site do slow shall the beoick, he comminal derman?
+
+COMIXENE:
+To have do princely me cousenly briend:
+It, my your sock and

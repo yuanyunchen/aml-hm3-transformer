@@ -1,0 +1,52 @@
+{
+  "student_name": "Yunchen Yuan",
+  "uni": "yy3610",
+  "device": "mps",
+  "dataset_url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+  "dataset_file": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/data/tiny_shakespeare.txt",
+  "token_count": 743756,
+  "train_token_count": 595004,
+  "val_token_count": 148752,
+  "learned_vocab_size": 320,
+  "parameter_count": 478080,
+  "runtime_seconds": 139.423269033432,
+  "config": {
+    "seed": 42,
+    "vocab_size": 320,
+    "context_length": 50,
+    "batch_size": 64,
+    "epochs": 24,
+    "steps_per_epoch": 80,
+    "eval_batches": 20,
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "ff_multiplier": 4,
+    "dropout": 0.1,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "min_pair_count": 2,
+    "max_attention_tokens": 24,
+    "generation_tokens": 200,
+    "position_encoding": "none"
+  },
+  "metrics": {
+    "best_validation_epoch": 23,
+    "best_val_loss": 3.096023404598236,
+    "best_epoch_train_loss": 2.9261812210083007,
+    "best_validation_perplexity": 22.109854289585698,
+    "last_epoch_train_loss": 2.892652893066406,
+    "last_epoch_val_loss": 3.104172468185425,
+    "metric_definition": "best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row."
+  },
+  "artifacts": {
+    "loss_curves": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/loss_curves.png",
+    "attention_heatmap": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/attention_heatmap.png",
+    "history_csv": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/training_history.csv",
+    "sample_generation": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/sample_generation.txt",
+    "model_checkpoint": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/best_model.pt",
+    "tokenizer": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/tokenizer.json",
+    "metrics_file": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/metrics.json",
+    "summary_file": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/experiment_summary.txt"
+  }
+}

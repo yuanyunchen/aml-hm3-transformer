@@ -1,0 +1,23 @@
+{
+  "round": "R4",
+  "run_name": "R4_pe_rope",
+  "position_encoding": "rope",
+  "learning_rate": "0.0003",
+  "context_length": "50",
+  "d_model": "128",
+  "n_heads": "4",
+  "n_layers": "2",
+  "epochs": "18",
+  "steps_per_epoch": "58",
+  "best_val_loss": "2.8235144444874356",
+  "best_val_ppl": "16.83591571210891",
+  "best_epoch": "17",
+  "runtime_seconds": "49.34871196746826",
+  "parameter_count": "478080",
+  "val_loss_stdev_last_epochs": "0.017317228347472673",
+  "peak_cuda_bytes": "",
+  "current_mps_bytes": "3830016",
+  "ru_maxrss": "1522724864",
+  "metrics_json": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R4_pe_rope/metrics.json",
+  "notes": ""
+}

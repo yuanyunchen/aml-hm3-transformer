@@ -1,0 +1,20 @@
+Targeted discussion experiment: positional encoding ablation
+Baseline metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/metrics.json
+Ablation metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/ablations/no_positional_encoding/metrics.json
+Matched training schedule: True
+
+Baseline (sinusoidal positional encoding)
+- best_validation_loss: 2.8306
+- best_validation_perplexity: 16.9554
+- runtime_seconds: 148.02
+
+Ablation (none positional encoding)
+- best_validation_loss: 3.0960
+- best_validation_perplexity: 22.1099
+- runtime_seconds: 139.42
+
+Difference (ablation - baseline)
+- best_validation_loss: +0.2654
+- best_validation_perplexity: +5.1545 (+30.4%)
+
+Takeaway: Removing positional encodings hurt validation perplexity by 5.15 (30.4%), showing that explicit token-order information matters for this next-token prediction setup.

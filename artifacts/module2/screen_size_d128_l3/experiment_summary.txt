@@ -1,0 +1,58 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 3
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 10
+- steps_per_epoch: 50
+- batch_size: 64
+- eval_batches: 20
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 10
+- best_validation_loss: 3.1430
+- best_validation_perplexity: 23.1738
+- best_epoch_training_loss: 3.0508
+- last_epoch_training_loss: 3.0508
+- last_epoch_validation_loss: 3.1430
+- parameter_count: 676096
+- runtime_seconds: 27.03
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/screen_size_d128_l3/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Hing ma�no till be your tim, busir'd the lord,
+And and Xwhild'd ison:
+ent ow; come, sposet prosas to strowpreads m-
+
+MELIO:
+Dier wfus me wa cond ordid, Iir wout haLats, flikno whim uch a then.
+
+GULIZG LA�:
+O, menr herit blangrid bess Opeicone'll bled ha: and ty shers
+Reele, Ie,
+C	r. Howny fa

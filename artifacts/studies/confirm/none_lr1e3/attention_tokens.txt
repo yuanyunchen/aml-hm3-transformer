@@ -1,0 +1,34 @@
+Attention tokens used for confirmatory attention visualizations.
+Literal "\n" denotes newline characters inside a token; "·" marks a tokenizer space prefix.
+
+Index | Token
+00 | "se"
+01 | ".\\n\\n"
+02 | "I"
+03 | "S"
+04 | "A"
+05 | "B"
+06 | "E"
+07 | "L"
+08 | "L"
+09 | "A"
+10 | ":\\n"
+11 | "H"
+12 | "a"
+13 | "!"
+14 | "·"
+15 | "li"
+16 | "t"
+17 | "t"
+18 | "l"
+19 | "e·"
+20 | "h"
+21 | "on"
+22 | "ou"
+23 | "r"
+
+Decoded preview:
+se.
+
+ISABELLA:
+Ha! little honour

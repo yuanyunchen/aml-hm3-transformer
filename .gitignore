@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.tmp
+*.log
+cache/
+output/
+results/
+.workspace/
+report_page_images/
+prompt.txt

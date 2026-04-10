@@ -1,0 +1,20 @@
+Targeted discussion experiment: positional encoding ablation
+Baseline metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/sin_lr1e3/metrics.json
+Ablation metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/metrics.json
+Matched training schedule: True
+
+Baseline (sinusoidal positional encoding)
+- best_validation_loss: 2.8603
+- best_validation_perplexity: 17.4672
+- runtime_seconds: 33.09
+
+Ablation (none positional encoding)
+- best_validation_loss: 3.1126
+- best_validation_perplexity: 22.4785
+- runtime_seconds: 34.33
+
+Difference (ablation - baseline)
+- best_validation_loss: +0.2522
+- best_validation_perplexity: +5.0114 (+28.7%)
+
+Takeaway: Compared to baseline (sinusoidal), the run using none positional encoding has higher best validation perplexity by 5.01 (28.7% relative to baseline perplexity).

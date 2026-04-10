@@ -1,0 +1,56 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 14
+- steps_per_epoch: 52
+- batch_size: 64
+- eval_batches: 12
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 14
+- best_validation_loss: 3.0996
+- best_validation_perplexity: 22.1889
+- best_epoch_training_loss: 2.9943
+- last_epoch_training_loss: 2.9943
+- last_epoch_validation_loss: 3.0996
+- parameter_count: 478080
+- runtime_seconds: 47.58
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm128_nl2/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Her not prosas to strow, and do ho look
+Them but bewfut, ways to faor sad, air wout hat likeflikut whim uch wordn.
+
+KENTEN LANNRERD:
+MEit blangrid best O bee theelft and mo
+Here My sherand-and the le, Ie,
+Cell. Hown Jurus fione, that me to likveing rourn,
+Th�y naup hrungu,
+Whiet not f the'd, ak

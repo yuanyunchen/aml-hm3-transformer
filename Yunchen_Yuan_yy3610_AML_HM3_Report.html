@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AML HM3 Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.4cm 1.45cm 1.55cm 1.45cm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 10.1pt;
+      line-height: 1.36;
+      color: #1f2937;
+      background: #ffffff;
+    }
+
+    .page {
+      width: 100%;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: #0f172a;
+    }
+
+    h1 {
+      font-size: 21.5pt;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      margin-top: 15px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    h3 {
+      font-size: 11.2pt;
+      margin-top: 8px;
+      margin-bottom: 3px;
+    }
+
+    p {
+      margin: 5px 0;
+      text-align: justify;
+    }
+
+    .title-block {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .meta {
+      font-size: 9.9pt;
+      color: #334155;
+      margin: 2px 0;
+    }
+
+    .abstract,
+    .note {
+      padding: 9px 11px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .abstract {
+      margin-top: 8px;
+    }
+
+    .note {
+      margin: 9px 0 11px;
+      font-size: 9.35pt;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .figure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+      margin: 10px 0;
+    }
+
+    .mini-card {
+      padding: 8px 10px;
+      border: 1px solid #d6deeb;
+      background: #fbfdff;
+    }
+
+    .compact-list {
+      margin: 5px 0 0 17px;
+      padding: 0;
+    }
+
+    .compact-list li {
+      margin: 2px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 9.25pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 6px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      text-align: left;
+    }
+
+    figure {
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+
+    .narrow-figure {
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    figcaption {
+      margin-top: 4px;
+      font-size: 8.85pt;
+      color: #475569;
+      text-align: center;
+    }
+
+    .caption-note {
+      font-style: italic;
+    }
+
+    .quote {
+      margin: 7px 0 9px;
+      padding: 7px 9px;
+      font-size: 9.1pt;
+      line-height: 1.27;
+      white-space: pre-line;
+      background: #f8fafc;
+      border-left: 3px solid #64748b;
+    }
+
+    .small {
+      font-size: 8.9pt;
+      color: #475569;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      .page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="title-block">
+      <h1>Tiny Transformer Language Modeling on Tiny Shakespeare</h1>
+      <div class="meta"><strong>Student:</strong> Yunchen Yuan</div>
+      <div class="meta"><strong>UNI:</strong> yy3610</div>
+      <div class="meta"><strong>Course:</strong> Applied Machine Learning, Homework 3</div>
+      <div class="meta"><strong>GitHub Repository:</strong> https://github.com/yuanyunchen/aml-hm3-transformer</div>
+    </div>
+
+    <div class="abstract">
+      <p><strong>Objective.</strong> I implemented a lightweight autoregressive Transformer for next-token prediction on Tiny Shakespeare, then extended the assignment with a structured hyperparameter study covering learning rate, context length, model size, and positional encoding variants including RoPE.</p>
+      <p><strong>Main result.</strong> The strongest matched confirmatory run uses RoPE with learning rate <strong>1e-3</strong>, context length <strong>50</strong>, and a <strong>2-layer, 478,080-parameter</strong> model. It reaches best validation loss <strong>2.7031</strong> and perplexity <strong>14.93</strong>, outperforming sinusoidal encoding at the same schedule by <strong>2.54 perplexity points</strong> (14.5% relative). The broader sweep shows that learning rate is the largest driver of stability, while attention maps remain causally structured and become sharper as training progresses.</p>
+    </div>
+
+    <div class="note">
+      <strong>Public GitHub repository.</strong> https://github.com/yuanyunchen/aml-hm3-transformer
+    </div>
+
+    <h2>1. Setup and Study Design</h2>
+    <p>The homework requires a subword-tokenized Transformer with causal self-attention, residual feed-forward blocks, RMSNorm, positional encoding, loss visualization, and attention-map interpretation. I trained on the Tiny Shakespeare corpus using overlapping fixed-length token windows and an 80/20 train-validation split. The core architecture remains intentionally small: embedding size 128, two Transformer blocks, four heads, dropout 0.1, and 478,080 parameters in the main comparison runs.</p>
+    <p>To strengthen the discussion section beyond a single baseline, I organized the experiments into two phases. The <strong>screening phase</strong> varies one factor at a time over a shorter budget to identify broad trends. The <strong>confirmatory phase</strong> then holds the schedule fixed and compares sinusoidal, RoPE, and no positional encoding fairly at the more promising learning rate of 1e-3. This separation matters: screening and confirmatory perplexities should only be compared <em>within</em> each protocol, not as a single pooled ranking.</p>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h3>Screening protocol</h3>
+        <ul class="compact-list">
+          <li>8 epochs, 40 steps per epoch</li>
+          <li>Base setting: sinusoidal PE, lr = 3e-4, ctx = 50</li>
+          <li>Variants: lr 1e-4 / 1e-3, ctx 32 / 80, smaller and larger models, RoPE, no PE</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h3>Confirmatory protocol</h3>
+        <ul class="compact-list">
+          <li>12 epochs, 50 steps per epoch</li>
+          <li>Matched setting: lr = 1e-3, ctx = 50, same model size</li>
+          <li>PE comparison: sinusoidal, RoPE, none</li>
+          <li>Attention snapshots saved at epochs 1, 4, 8, and 12</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Reporting note.</strong> The screening sweep is used for breadth and stability trends. Positional-encoding claims are anchored on the matched confirmatory runs, where the only intended difference is the positional scheme.
+    </div>
+
+    <h2>2. Breadth from the Screening Sweep</h2>
+    <p>Figure 1 summarizes the nine short-budget screening runs. The strongest change is the learning rate. Reducing the rate to 1e-4 leaves the optimizer under-trained and yields perplexity 50.41, while increasing it to 1e-3 improves perplexity to 21.75 under the same 8-epoch budget. That spread is much larger than the context-length effect, where ctx = 32, 50, and 80 all stay near perplexity 27.2 to 27.4. Model size matters, but less dramatically: the smaller model degrades to 33.03, while adding depth improves to 26.39 at a substantial runtime cost.</p>
+
+    <figure>
+      <img src="artifacts/studies/plots/screening_perplexity_ranked.png" alt="Ranked validation perplexity across screening runs">
+      <figcaption><strong>Figure 1.</strong> Screening runs ranked by best validation perplexity. <span class="caption-note">Learning rate dominates the short-budget stability story, while context length changes are comparatively small in this sweep.</span></figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Factor</th>
+          <th>Evidence from screening</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Learning rate</td>
+          <td>1e-4: 50.41 PPL, base 3e-4: 27.23, 1e-3: 21.75</td>
+          <td>Largest effect on optimization quality and practical stability</td>
+        </tr>
+        <tr>
+          <td>Context length</td>
+          <td>32: 27.44, 50: 27.23, 80: 27.21</td>
+          <td>Weak effect on perplexity in this short sweep, although longer context costs more runtime</td>
+        </tr>
+        <tr>
+          <td>Model size</td>
+          <td>Small: 33.03, base: 27.23, large: 26.39</td>
+          <td>Capacity helps, but gains are smaller than the learning-rate effect</td>
+        </tr>
+        <tr>
+          <td>Positional encoding at lr = 3e-4</td>
+          <td>RoPE: 23.69, sinusoidal: 27.23, none: 27.20</td>
+          <td>RoPE already looks promising, but the short schedule is not the final basis for PE conclusions</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The sweep therefore suggests a practical hierarchy: first tune learning rate, then consider positional encoding and model capacity, and only then treat context length as a likely quality lever at this scale. One nuance is that runtime on Apple MPS is somewhat noisy for tiny jobs, so I interpret the speed numbers directionally rather than as exact hardware benchmarks.</p>
+
+    <div class="page-break"></div>
+
+    <h2>3. Confirmatory Runs and the RoPE Result</h2>
+    <p>The confirmatory experiments were designed to answer the assignment's positional-encoding question under a matched schedule. Here the ranking is clean: <strong>RoPE</strong> reaches perplexity <strong>14.93</strong>, sinusoidal reaches <strong>17.47</strong>, and removing positional encoding degrades to <strong>22.48</strong>. Relative to the sinusoidal baseline, RoPE lowers perplexity by 2.54 points (14.5%), while no positional encoding raises it by 5.01 points (28.7%). This is the most reliable evidence in the report because all three runs share the same learning rate, epochs, steps, and model size.</p>
+
+    <div class="figure-grid">
+      <figure>
+        <img src="artifacts/studies/plots/confirmatory_pe_ppl_and_runtime.png" alt="Confirmatory positional encoding comparison showing perplexity and runtime">
+        <figcaption><strong>Figure 2.</strong> Matched PE comparison at lr = 1e-3. <span class="caption-note">RoPE gives the lowest perplexity but also the highest wall time among the three confirmatory runs.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="artifacts/studies/plots/confirmatory_val_loss_overlay.png" alt="Validation loss overlay across confirmatory runs">
+        <figcaption><strong>Figure 3.</strong> Validation loss trajectories for the confirmatory runs. <span class="caption-note">RoPE separates from the alternatives early and keeps improving through epoch 12.</span></figcaption>
+      </figure>
+    </div>
+
+    <p>Two lessons follow. First, positional information is not optional if the goal is the best language-modeling quality. The model without explicit positions still trains, so causal masking alone plus local token statistics is enough for partial functionality, but it leaves substantial performance on the table. Second, RoPE is not just a theoretical alternative here; it is the empirically best setting in both the screening and confirmatory phases, so it belongs in the final narrative rather than as a footnote.</p>
+
+    <h2>4. Attention Patterns and Training Dynamics</h2>
+    <p>The confirmatory RoPE attention map in Figure 4 shows the expected lower-triangular structure, which confirms that the causal mask is working correctly. Within that triangle, the attention is not uniform. The model concentrates mass along the diagonal for local continuity, but several brighter vertical bands show selective retrieval of earlier tokens. The indexed token export for this visualization begins with a line break and the speaker marker <em>ISABELLA:</em>, and the stronger columns near those formatting tokens suggest that the model uses discourse structure and punctuation as anchors when predicting subsequent text.</p>
+
+    <figure>
+      <img src="artifacts/studies/confirm/rope_lr1e3/attention_heatmap.png" alt="RoPE confirmatory attention heatmap">
+      <figcaption><strong>Figure 4.</strong> RoPE attention map at the final confirmatory checkpoint. <span class="caption-note">The diagonal remains dominant, but repeated off-diagonal stripes show targeted use of earlier context rather than simple averaging.</span></figcaption>
+    </figure>
+
+    <p>Figure 5 answers how attention evolves over training. At epoch 1 the averaged heads are diffuse and only weakly structured; by epoch 4 a more coherent diagonal emerges; by epochs 8 and 12 the map becomes sharper, with stable bright cells aligned to a small number of earlier positions. This matches the loss curves: optimization first learns the coarse autoregressive constraint and broad local statistics, then gradually refines which earlier tokens are most informative.</p>
+
+    <figure>
+      <img src="artifacts/studies/confirm/rope_lr1e3/attention_evolution_mean_heads.png" alt="RoPE attention evolution over training epochs">
+      <figcaption><strong>Figure 5.</strong> Mean attention across heads at epochs 1, 4, 8, and 12 for the RoPE run. <span class="caption-note">Training sharpens the diagonal and converts diffuse early attention into more selective, repeatable retrieval patterns.</span></figcaption>
+    </figure>
+
+    <p>The qualitative sample from the same run supports this interpretation. The output retains speaker names, line breaks, and dramatic formatting, but it is still semantically unstable, which is consistent with a tiny model that has learned local structure better than long-range coherence.</p>
+
+    <div class="quote">ISABELLA:
+Has, he rove like him, and meer! But egenter frair,
+Tion your seet praying upon. Fropbode.
+
+KING EDWARD IV:
+I praintur man!</div>
+
+    <p>A broader efficiency view appears in Figure 6. Across both phases, the best perplexities cluster toward longer runtimes rather than shorter ones, and the confirmatory RoPE run occupies the best-quality region without being the fastest. That trade-off is reasonable for this assignment because the runtime increase is modest in absolute terms but meaningful in relative terms for small-scale experimentation.</p>
+
+    <figure class="narrow-figure">
+      <img src="artifacts/studies/plots/runtime_vs_perplexity_all_runs.png" alt="Runtime versus perplexity across screening and confirmatory runs">
+      <figcaption><strong>Figure 6.</strong> Runtime-perplexity trade-off across all recorded runs. <span class="caption-note">Better quality usually required more compute, with confirmatory RoPE giving the strongest validation perplexity at a moderate extra time cost.</span></figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+
+    <h2>5. Discussion and Reflection</h2>
+    <h3>What patterns appear in the attention maps?</h3>
+    <p>The most consistent pattern is a sharp lower-triangular structure with strong near-diagonal attention, which is exactly what an autoregressive model should learn. The map is not purely local, however: repeated vertical stripes show that some positions repeatedly attract attention from later queries. In this example those anchors align with formatting-heavy tokens such as line breaks and speaker markers, so the model seems to use text structure as a scaffold for prediction.</p>
+
+    <h3>Which hyperparameters had the greatest impact on stability?</h3>
+    <p>Learning rate had the largest effect by far. In the screening sweep, changing only the learning rate moves perplexity from 50.41 at 1e-4 to 21.75 at 1e-3, while context-length changes remain within roughly 0.24 perplexity of the base run. Model size matters, but its effect is smaller than the learning-rate effect and comes with a larger runtime penalty. My practical takeaway is that this homework-scale Transformer is much more sensitive to optimization settings than to moderate context-length changes.</p>
+
+    <h3>How does attention evolve over epochs?</h3>
+    <p>The attention evolution figure shows a clear progression from diffuse to selective behavior. Early in training, average attention mostly reflects the causal constraint itself. As epochs accumulate, the heads concentrate more strongly on a narrow diagonal plus a few reusable earlier positions. The simultaneous decrease in validation loss indicates that the sharper pattern is not a collapse; it corresponds to learning more useful sequence structure.</p>
+
+    <h3>What role do positional encodings play, and could the model work without them?</h3>
+    <p>The model can function without positional encoding in the weak sense that it still trains and produces finite perplexity. The confirmatory results show, however, that it does not function <em>well</em> without order information: removing positional encoding worsens perplexity from 17.47 to 22.48 under the matched 1e-3 schedule. RoPE then improves further to 14.93, which suggests that better positional representations materially help this model exploit sequence order rather than merely token co-occurrence. The short screening run where no-PE looked close to sinusoidal is therefore best read as a reminder that short budgets can hide architectural differences.</p>
+
+    <h3>What are the runtime and memory bottlenecks?</h3>
+    <p>The clearest bottleneck is attention cost as sequence processing becomes heavier. Extending context from 50 to 80 tokens raises runtime from 21.8 to 52.6 seconds in screening, and increasing depth to the larger model raises runtime to 68.2 seconds. In the confirmatory comparison, RoPE is slower than sinusoidal (40.8 versus 33.1 seconds) and also shows the largest reported peak memory value on the same machine. I treat the memory numbers cautiously because they come from <em>ru_maxrss</em> on Darwin/MPS, which is more reliable for relative than absolute interpretation, but the overall lesson is clear: the expensive parts are the attention computations and their activations, not the tokenizer or the final linear head.</p>
+
+    <p>The main limitation of this study is scale. A two-layer model with a 50-token window can reveal Transformer mechanics, but it cannot capture long-range narrative consistency. Even so, the assignment's pedagogical goals are satisfied: the model trains, the visualizations are interpretable, the broader sweep identifies what matters most for stability, and the confirmatory study makes the RoPE result credible rather than anecdotal.</p>
+
+    <h2>6. AI Tool Usage Disclosure</h2>
+    <p>I used AI assistance as a support tool for code organization, artifact summarization, and final report polishing. The experiments, plots, numeric claims, and conclusions in this report are based on the actual files generated in the homework workspace, and I manually cross-checked the reported values against the CSV and JSON summaries before submission.</p>
+    <p class="small">Primary evidence for this report came from the screening and confirmatory summary tables, the matched positional-encoding comparison files, the runtime and validation-loss plots, the attention heatmaps and evolution figures, and the saved sample generation from the final RoPE run.</p>
+  </div>
+</body>
+</html>

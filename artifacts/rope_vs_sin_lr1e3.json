@@ -1,0 +1,26 @@
+{
+  "experiment": "positional_encoding_ablation",
+  "baseline_metrics_path": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/sin_lr1e3/metrics.json",
+  "ablation_metrics_path": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/rope_lr1e3/metrics.json",
+  "matched_training_schedule": true,
+  "baseline": {
+    "position_encoding": "sinusoidal",
+    "best_validation_epoch": 12,
+    "best_val_loss": 2.8603221029043198,
+    "best_validation_perplexity": 17.46715225103655,
+    "runtime_seconds": 33.08678388595581
+  },
+  "ablation": {
+    "position_encoding": "rope",
+    "best_validation_epoch": 12,
+    "best_val_loss": 2.7031490355730057,
+    "best_validation_perplexity": 14.926662383766375,
+    "runtime_seconds": 40.80320692062378
+  },
+  "delta": {
+    "best_val_loss": -0.1571730673313141,
+    "best_validation_perplexity": -2.540489867270173,
+    "best_validation_perplexity_pct": -14.544384973339962
+  },
+  "takeaway": "Compared to baseline (sinusoidal), the run using rope positional encoding has lower best validation perplexity by 2.54 (14.5% relative to baseline perplexity)."
+}

@@ -1,0 +1,62 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 96
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 14
+- steps_per_epoch: 52
+- batch_size: 64
+- eval_batches: 12
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 14
+- best_validation_loss: 3.1769
+- best_validation_perplexity: 23.9723
+- best_epoch_training_loss: 3.1211
+- last_epoch_training_loss: 3.1211
+- last_epoch_validation_loss: 3.1769
+- parameter_count: 284832
+- runtime_seconds: 24.00
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R3_size_dm96_nl2/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Her not pros, My strak.
+
+Fard:
+Hing: bul shout er wfut, way.
+
+OMENCINRIZLIOLLOLO:
+The ut whim uch wordn.
+
+KENTEG LANNRERDEMES:
+With grid best fake theelfaled w: and My sherand-
+
+F�e, IKERS:
+Therefor'dy shathat fione, th sor my lie vet norou n,
+Th�that a ion din c,
+Wariestere f the'de, ak

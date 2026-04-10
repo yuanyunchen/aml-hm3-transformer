@@ -1,0 +1,58 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 64
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 14
+- steps_per_epoch: 52
+- batch_size: 64
+- eval_batches: 12
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 14
+- best_validation_loss: 3.1045
+- best_validation_perplexity: 22.2977
+- best_epoch_training_loss: 3.0013
+- last_epoch_training_loss: 3.0013
+- last_epoch_validation_loss: 3.1045
+- parameter_count: 478080
+- runtime_seconds: 45.98
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/R2_ctx_64/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+Her not pros, My strow, and do him-my wuld mbler wfut, way.
+
+ONGLCINRIZARDY:
+OLef theld whim uch a this n.
+
+GOLORGHENENO:
+Whems it blangrid best f beicone'faled ha: and ty shers
+Rill a feghet. How'dy shathat fiond? sor my licveing?
+
+THARE�LLLLNGS:
+Yould hall iet not fe the 'd; all

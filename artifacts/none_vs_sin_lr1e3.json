@@ -1,0 +1,26 @@
+{
+  "experiment": "positional_encoding_ablation",
+  "baseline_metrics_path": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/sin_lr1e3/metrics.json",
+  "ablation_metrics_path": "/Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/studies/confirm/none_lr1e3/metrics.json",
+  "matched_training_schedule": true,
+  "baseline": {
+    "position_encoding": "sinusoidal",
+    "best_validation_epoch": 12,
+    "best_val_loss": 2.8603221029043198,
+    "best_validation_perplexity": 17.46715225103655,
+    "runtime_seconds": 33.08678388595581
+  },
+  "ablation": {
+    "position_encoding": "none",
+    "best_validation_epoch": 12,
+    "best_val_loss": 3.112561345100403,
+    "best_validation_perplexity": 22.478546042305478,
+    "runtime_seconds": 34.326865911483765
+  },
+  "delta": {
+    "best_val_loss": 0.25223924219608307,
+    "best_validation_perplexity": 5.0113937912689295,
+    "best_validation_perplexity_pct": 28.69038821695471
+  },
+  "takeaway": "Compared to baseline (sinusoidal), the run using none positional encoding has higher best validation perplexity by 5.01 (28.7% relative to baseline perplexity)."
+}

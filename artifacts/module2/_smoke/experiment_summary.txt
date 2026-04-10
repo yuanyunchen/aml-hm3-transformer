@@ -1,0 +1,57 @@
+AML HM3 experiment summary
+Student: Yunchen Yuan (yy3610)
+
+Configuration
+- seed: 42
+- vocab_size: 320
+- context_length: 50
+- d_model: 128
+- n_heads: 4
+- n_layers: 2
+- ff_multiplier: 4
+- dropout: 0.1
+- epochs: 2
+- steps_per_epoch: 3
+- batch_size: 64
+- eval_batches: 3
+- learning_rate: 0.0003
+- weight_decay: 0.0001
+- min_pair_count: 2
+- position_encoding: sinusoidal
+- rope_theta: 10000.0
+
+Results
+- best_validation_epoch: 2
+- best_validation_loss: 5.5792
+- best_validation_perplexity: 264.8693
+- best_epoch_training_loss: 5.5995
+- last_epoch_training_loss: 5.5995
+- last_epoch_validation_loss: 5.5792
+- parameter_count: 478080
+- runtime_seconds: 1.94
+- metric_definition: best_* values come from the epoch in training_history.csv with the lowest validation loss; last_epoch_* values come from the final CSV row.
+
+Artifacts
+- loss_curves: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/loss_curves.png
+- attention_heatmap: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/attention_heatmap.png
+- attention_tokens: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/attention_tokens.txt
+- metrics: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/metrics.json
+- history: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/training_history.csv
+- sample_generation: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/sample_generation.txt
+- model_checkpoint: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/best_model.pt
+- tokenizer: /Users/yuanyunchen/Desktop/AI Programing/Courses/AML/HM3/artifacts/module2/_smoke/tokenizer.json
+
+Sample generation
+se.
+
+ISABELLA:
+H"H��h\cre۾?�e�ǅ���:
+, ,
+�S�te Thto to ktkX�ghyrW�Yaeato F�}at�j��A w!��reghFth�k�.
+
+��, |���ing�F�L��P+oo2�6�o � mn(��?.
+
+ing�thv�c)¨� hand at c�K�>�4st Fou�����to � (fI [ll d ��k�Th��s b��ith��d ir� h�v����
+��18���Im�th�ea��dOT�W&,
+re,
+u
